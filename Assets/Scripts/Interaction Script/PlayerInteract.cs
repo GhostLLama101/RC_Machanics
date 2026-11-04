@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
+using System.Reflection;
 
 public class PlayerInteract : MonoBehaviour
 {
@@ -13,7 +15,9 @@ public class PlayerInteract : MonoBehaviour
     
     private PlayerUI playerUI;
     private InputManager inputManager;
-    private BaseClone selected;
+    public BaseClone selected;
+    //public Cover cover => GetComponent<Cover>();
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,7 +42,7 @@ public class PlayerInteract : MonoBehaviour
                 playerUI.updateText(interactable.promptMessage);
                 if (inputManager.onfoot.Interact.triggered)
                 {
-                    SelectClone();
+                    SelectClone(); 
                     interactable.BaseInteract(hitInfo, selected);
                 }
             }
@@ -49,12 +53,18 @@ public class PlayerInteract : MonoBehaviour
     {
         if (cloneObjects.Count == 0) throw new MissingComponentException("No clone found");
         
-        selected = cloneObjects[cursor];
-        
-        cursor++;
-        if (cursor >= cloneObjects.Count) // if the cursor position is the same as the size then go to the front of the list
+        selected = null;
+
+        for (int i = 0; i < cloneObjects.Count; i++)
         {
-            cursor = 0;
-        } 
+            int index = (cursor + i) % cloneObjects.Count;
+
+            if (!cloneObjects[index].DoingSomething)   
+            {
+                selected = cloneObjects[index];
+                cursor = (index + 1) % cloneObjects.Count;
+                break;
+            }
+        }
     }
 }
