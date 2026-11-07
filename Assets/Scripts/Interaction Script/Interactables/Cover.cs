@@ -8,7 +8,6 @@ public class Cover : Interactable
     public Vector3 position;
 
     public BaseClone occupant; 
-    //private PlayerInteract selected => GetComponent<PlayerInteract>(); // get the script
     protected override void Interact(RaycastHit hitInfo, BaseClone baseClone)
     {
         if (Occupied)
@@ -26,7 +25,8 @@ public class Cover : Interactable
 
     public void saveOccupant(BaseClone clone) // this probably should be moved to base interacatble clase
     {
-        occupant = clone;
+        occupant = clone; 
+        // add to que() this is where they should be added to a que. this will probablly
         occupant.DoingSomething = true;
         Occupied = true;
     }

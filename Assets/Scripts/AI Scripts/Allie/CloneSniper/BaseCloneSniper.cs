@@ -3,6 +3,7 @@ using UnityEngine.AI;
 
 public class BaseCloneSniper : BaseCloneStateMachine<BaseCloneSniper>
 {
+    
 
     protected override void Start()
     {

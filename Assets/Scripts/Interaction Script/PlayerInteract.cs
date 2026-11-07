@@ -48,6 +48,7 @@ public class PlayerInteract : MonoBehaviour
             }
         }
     }
+    // check the priority que for if busy matches the # of troopers if no check the rank and pick best fit
     
     public void SelectClone()
     {
@@ -67,4 +68,32 @@ public class PlayerInteract : MonoBehaviour
             }
         }
     }
+    // added when they are busy
+    // dont need to check if they are busy just check for there priorty to make them un busy
+    
+    // of so now only check for who is best fit for removeing them from a task
+    
+    // function for selection edited to check for 
+    
+    
+    
+    
+    // function edited for selection.
+    
+    // cases
+    // 1: if they prioritize matches fit the position put them there because they are perfect
+    // 2: if their priority is higher don't pick them first. For example a sniper should not be placed at an assault position
+    // if others are available
+    // 3: if everyone else is not 
+    
+    
+    // Order of operations to be done on queue
+    
+    // first check for a best fit in priority que
+    //      check for busy 
+    // if they are not check for busy 
+    //      if they are go next
+    // cant find any pick from the queue
+
+    
 }
