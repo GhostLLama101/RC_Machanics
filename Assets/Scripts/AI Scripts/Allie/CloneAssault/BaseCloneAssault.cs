@@ -5,7 +5,12 @@ public class BaseCloneAssault : BaseCloneStateMachine<BaseCloneAssault>
 {
     // Uses the base class default (idlestate). Override to start elsewhere:
     // public override CloneState<GuardClone> InitialState => runningstate;
+    public int AssaultRank;
 
+    protected override void Awake()
+    {
+        Rank = AssaultRank;
+    }
     protected override void Start()
     {
         if (agent == null) agent = GetComponent<NavMeshAgent>();

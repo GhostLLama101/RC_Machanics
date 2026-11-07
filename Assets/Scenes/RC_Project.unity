@@ -551,7 +551,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9d0026c09361ff4186ae88212c68ce4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CloneAssault
-  agent: {fileID: 739760176}
+  DoingSomething: 0
+  AssaultRank: 1
 --- !u!195 &739760176
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1515,7 +1516,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5e748e1d5c9c7f49a2a72b2b9e0155d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CloneSniper
-  agent: {fileID: 1641873724}
+  DoingSomething: 0
+  sniperRank: 2
 --- !u!1 &1669810836
 GameObject:
   m_ObjectHideFlags: 0
@@ -1700,6 +1702,7 @@ MonoBehaviour:
   cloneObjects:
   - {fileID: 1641873729}
   - {fileID: 739760175}
+  selected: {fileID: 0}
 --- !u!114 &1669810848
 MonoBehaviour:
   m_ObjectHideFlags: 0

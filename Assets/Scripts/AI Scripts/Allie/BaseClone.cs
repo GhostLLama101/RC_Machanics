@@ -7,9 +7,9 @@ public abstract class BaseClone : MonoBehaviour
     protected NavMeshAgent agent;
     public bool DoingSomething = false;
 
-    public int Rank;
+    public int Rank { get; protected set; }
 
-    private void Awake()
+    protected virtual void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
     }
