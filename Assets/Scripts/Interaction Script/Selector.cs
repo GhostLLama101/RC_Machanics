@@ -19,9 +19,13 @@ public class Selector
 
             int difference = c.Rank - prefRank;
             int score;
-            if (difference == 0) score = 0;
-            else if (difference < prefRank) score = -difference;
-            else score = 1000 + difference;
+            if (difference == 0)
+            {
+                best = c;
+                break;
+            }
+            if (difference < 0) score = -difference;
+            else score = 100 + difference;
             
             if (score < bestScore)
             {
