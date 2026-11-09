@@ -9,6 +9,7 @@ public class BaseCloneAssault : BaseCloneStateMachine<BaseCloneAssault>
 
     protected override void Awake()
     {
+        base.Awake();
         Rank = AssaultRank;
     }
     protected override void Start()

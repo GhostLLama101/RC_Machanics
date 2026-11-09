@@ -42,30 +42,10 @@ public class PlayerInteract : MonoBehaviour
                 playerUI.updateText(interactable.promptMessage);
                 if (inputManager.onfoot.Interact.triggered)
                 {
-                    SelectClone(); 
+                    selected = Selector.FindBest(interactable.prefRank, cloneObjects); 
                     interactable.BaseInteract(hitInfo, selected);
                 }
             }
         }
     }
-    // check the priority que for if busy matches the # of troopers if no check the rank and pick best fit
-    
-    public void SelectClone()
-    {
-        selected = null;
-
-        for (int i = 0; i < cloneObjects.Count; i++)
-        {
-            int index = (cursor + i) % cloneObjects.Count;
-
-            if (!cloneObjects[index].DoingSomething)   
-            {
-                selected = cloneObjects[index];
-                cursor = (index + 1) % cloneObjects.Count;
-                break;
-            }
-        }
-    }
-    
-    
 }

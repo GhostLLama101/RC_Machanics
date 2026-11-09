@@ -5,7 +5,7 @@ public class Selector
 {
     public static BaseClone FindBest(int prefRank , List<BaseClone> clones) // returns best person for the job
     {
-        return Pick(prefRank, clones, condition: false) ?? Pick(prefRank, clones, condition: true);
+        return Pick(prefRank, clones, condition: false) ?? Pick(prefRank, clones, condition: true); // try left then fallback to right side
     }
     
     private static BaseClone Pick(int prefRank, List<BaseClone> list, bool condition) // returns the best candidate
@@ -33,7 +33,6 @@ public class Selector
                 best = c;
             }
         }
-        
         return best;
     }
     

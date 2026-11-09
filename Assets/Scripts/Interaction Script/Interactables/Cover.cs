@@ -9,16 +9,21 @@ public class Cover : Interactable
     
     protected override void Interact(RaycastHit hitInfo, BaseClone baseClone)
     {
-        if (DoingSomething)
+        if (occupant != null)
         {
-            occupant.MoveTo(position);
+            occupant.MoveTo(position);   // your original "send them back" line
             removeOccupant(baseClone);
-            
+            return;
         }
-        else if (!DoingSomething)
-        {
-            saveOccupant(baseClone);
-            baseClone.MoveTo(hitInfo.point);
-        }
+        
+        if (baseClone == null) return;
+        
+        // Case 2: the selected clone is busy elsewhere -> free its old cover first
+        if (baseClone.currentTask != null)
+            baseClone.currentTask.removeOccupant(baseClone);
+
+        // Case 3: assign the clone to this cover
+        saveOccupant(baseClone);
+        baseClone.MoveTo(hitInfo.point);
     }
 }

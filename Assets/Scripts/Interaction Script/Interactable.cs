@@ -5,7 +5,7 @@ public abstract class Interactable : MonoBehaviour
 {
     public string promptMessage;
     
-    public bool DoingSomething = false;
+    //public bool DoingSomething = false;
     public Vector3 position;
     public BaseClone occupant;
     public int prefRank;
@@ -22,15 +22,19 @@ public abstract class Interactable : MonoBehaviour
     
     public void saveOccupant(BaseClone clone) // this probably should be moved to base interacatble clase
     {
-        occupant = clone; 
-        occupant.DoingSomething = true;
-        DoingSomething = true;
+        occupant = clone; // set the clone as the occupant
+        clone.currentTask = this; // set it as its task
+        clone.DoingSomething = true; // sets is as doing something
+        
     }
     
     public void removeOccupant(BaseClone clone) // this also goes into base interactable class
     {
-        occupant.DoingSomething = false;
+        if (occupant == null || occupant != clone) return;   // only remove if it's really this clone
+
+        clone.DoingSomething = false;
+        clone.currentTask = null;
         occupant = null;
-        DoingSomething = false;
+        
     }
 }
