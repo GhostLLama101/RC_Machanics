@@ -9,37 +9,37 @@ public class PlayerInteract : MonoBehaviour
     [SerializeField] private new LayerMask mask;
     [SerializeField] private float distance = 3;
     
-    //List<IClone> clones = new List<IClone>(); 
     [SerializeField] private int cursor = 0;
-    [SerializeField] private List<BaseClone> cloneObjects; // list to hold the clone objects that you will be 
+    [SerializeField] private List<BaseClone> cloneObjects;                                // list to hold the clone objects that you will be 
     
     private PlayerUI playerUI;
     private InputManager inputManager;
     public BaseClone selected;
-    //public Cover cover => GetComponent<Cover>();
+
+    private Interactable interactable = null;
+    private Interactable previousInteractable = null;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         cam = GetComponent<PlayerLook>().cam;
         playerUI = GetComponent<PlayerUI>();
         inputManager = GetComponent<InputManager>();
     }
-
-    // Update is called once per frame
     void Update()
     {
         playerUI.updateText(string.Empty);
-        // create a ray at the center of the camera
-        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+        
+        Ray ray = new Ray(cam.transform.position, cam.transform.forward); // create a ray at the center of the camera
         Debug.DrawRay(ray.origin, ray.direction * distance);
-        RaycastHit hitInfo; // var to store are hit information
+        RaycastHit hitInfo;                                                             // var to store are hit information
+        
         if (Physics.Raycast(ray, out hitInfo, distance, mask))
-        {
-            if (hitInfo.collider.GetComponent<Interactable>() != null)
+        {   
+            interactable = hitInfo.collider.GetComponent<Interactable>();  // get the interactable
+            if (interactable != null)
             {
-                Interactable interactable = hitInfo.collider.GetComponent<Interactable>();
                 playerUI.updateText(interactable.promptMessage);
+                interactable.OnFocus();
                 if (inputManager.onfoot.Interact.triggered)
                 {
                     selected = Selector.FindBest(interactable.prefRank, cloneObjects); 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using UnityEngine.Serialization;
 
 public abstract class Interactable : MonoBehaviour
@@ -9,6 +10,12 @@ public abstract class Interactable : MonoBehaviour
     public Vector3 position;
     public BaseClone occupant;
     public int prefRank;
+    public GameObject hologram;
+    public float Lifetime;
+    protected virtual void Awake()
+    {
+       SetHologram(false); // start hidden
+    }
     
     public void BaseInteract(RaycastHit hitInfo, BaseClone baseClone)
     {
@@ -36,5 +43,29 @@ public abstract class Interactable : MonoBehaviour
         clone.currentTask = null;
         occupant = null;
         
+    }
+
+    public virtual void OnFocus()
+    {
+        Debug.Log("ON");
+        StartCoroutine(HologramLifetime(Lifetime));
+    }
+
+    /*public virtual void Notfocus()
+    {
+        Debug.Log("OFF");
+        SetHologram(false);
+    }*/
+
+    private void SetHologram(bool visible)
+    {
+        if (hologram != null) hologram.GetComponent<MeshRenderer>().enabled = visible;
+    }
+
+    IEnumerator HologramLifetime(float time)
+    {
+        SetHologram(true);
+        yield return new WaitForSecondsRealtime(time);
+        SetHologram(false);
     }
 }

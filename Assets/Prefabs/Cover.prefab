@@ -273,4 +273,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cover
   promptMessage: Take Cover
-  agent: {fileID: 0}
+  position: {x: 0, y: 0, z: 0}
+  occupant: {fileID: 0}
+  prefRank: 0
+  hologram: {fileID: 8725484614224935203}
+  Lifetime: 3
