@@ -16,8 +16,8 @@ public class PlayerInteract : MonoBehaviour
     private InputManager inputManager;
     public BaseClone selected;
 
-    private Interactable interactable = null;
-    private Interactable previousInteractable = null;
+    private Interactable interactable;
+    // private Interactable previousInteractable = null;
     
     void Start()
     {
@@ -28,6 +28,11 @@ public class PlayerInteract : MonoBehaviour
     void Update()
     {
         playerUI.updateText(string.Empty);
+        if (interactable != null)
+        {
+            interactable.Notfocus();
+            interactable = null;
+        }
         
         Ray ray = new Ray(cam.transform.position, cam.transform.forward); // create a ray at the center of the camera
         Debug.DrawRay(ray.origin, ray.direction * distance);
