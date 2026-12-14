@@ -534,8 +534,8 @@ GameObject:
   - component: {fileID: 739760179}
   - component: {fileID: 739760178}
   - component: {fileID: 739760177}
-  - component: {fileID: 739760176}
   - component: {fileID: 739760175}
+  - component: {fileID: 739760176}
   m_Layer: 0
   m_Name: AssaultClone
   m_TagString: Untagged
@@ -866,7 +866,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8164235048909153974, guid: d774971975a8d2546b9aaaa4d2a573ce, type: 3}
       propertyPath: prefRank
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -889,8 +889,8 @@ GameObject:
   - component: {fileID: 856311195}
   - component: {fileID: 856311194}
   - component: {fileID: 856311193}
-  - component: {fileID: 856311192}
   - component: {fileID: 856311191}
+  - component: {fileID: 856311192}
   - component: {fileID: 856311190}
   m_Layer: 0
   m_Name: HeavyClone
@@ -958,7 +958,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BaseCloneHeavy
   DoingSomething: 0
   currentTask: {fileID: 0}
-  HeavyRank: 0
+  HeavyRank: 1
 --- !u!23 &856311193
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1544,8 +1544,8 @@ GameObject:
   - component: {fileID: 1641873727}
   - component: {fileID: 1641873726}
   - component: {fileID: 1641873725}
-  - component: {fileID: 1641873724}
   - component: {fileID: 1641873729}
+  - component: {fileID: 1641873724}
   m_Layer: 0
   m_Name: SniperClone
   m_TagString: Untagged
@@ -1868,7 +1868,7 @@ MonoBehaviour:
   cloneObjects:
   - {fileID: 1641873729}
   - {fileID: 739760175}
-  - {fileID: 739760175}
+  - {fileID: 856311192}
   selected: {fileID: 0}
 --- !u!114 &1669810848
 MonoBehaviour:
