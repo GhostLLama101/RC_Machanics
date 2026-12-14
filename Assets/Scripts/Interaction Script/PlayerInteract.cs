@@ -6,10 +6,10 @@ using System.Reflection;
 public class PlayerInteract : MonoBehaviour
 {
     private Camera cam;
-    [SerializeField] private new LayerMask mask;
+    [SerializeField] private LayerMask mask;
     [SerializeField] private float distance = 3;
     
-    [SerializeField] private int cursor = 0;
+    //[SerializeField] private int cursor = 0;
     [SerializeField] private List<BaseClone> cloneObjects;                                // list to hold the clone objects that you will be 
     
     private PlayerUI playerUI;

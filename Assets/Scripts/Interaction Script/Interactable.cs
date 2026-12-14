@@ -47,14 +47,14 @@ public abstract class Interactable : MonoBehaviour
 
     public virtual void OnFocus()
     {
-        Debug.Log("ON");
+        //Debug.Log("ON");
         //StartCoroutine(HologramLifetime(Lifetime));
         SetHologram(true);
     }
 
     public virtual void Notfocus()
     {
-        Debug.Log("OFF");
+        //Debug.Log("OFF");
         SetHologram(false);
     }
 
