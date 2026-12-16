@@ -4,15 +4,14 @@ using UnityEngine.AI;
 
 public class Cover : Interactable
 {
-
-    //public int preferenceRank = 2;
     
     protected override void Interact(RaycastHit hitInfo, BaseClone baseClone)
     {
         if (occupant != null)
         {
-            occupant.MoveTo(position);   // your original "send them back" line
-            removeOccupant(baseClone);
+            BaseClone Leaving = occupant; // occupant of current cover looking at
+            Leaving.MoveTo(position); // move to a specified possition 
+            removeOccupant(Leaving); // do clean up
             return;
         }
         
