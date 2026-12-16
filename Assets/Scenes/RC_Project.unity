@@ -1847,8 +1847,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   cam: {fileID: 556090942}
-  xSensitivity: 15
-  ySensitivity: 15
+  xSensitivity: 10
+  ySensitivity: 10
 --- !u!114 &1669810847
 MonoBehaviour:
   m_ObjectHideFlags: 0

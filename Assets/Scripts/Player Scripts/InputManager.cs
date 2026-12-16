@@ -27,12 +27,12 @@ public class InputManager : MonoBehaviour
     {
         // tell the player movement to move using the value form our movement action.
         motor.ProcessMove(onfoot.Movement.ReadValue<Vector2>());
+        //look.ProcessLook(onfoot.Look.ReadValue<Vector2>());
+    }
+    private void Update()
+    {
         look.ProcessLook(onfoot.Look.ReadValue<Vector2>());
     }
-    //private void LateUpdate()
-    //{
-    //    look.ProcessLook(onfoot.Look.ReadValue<Vector2>());
-    //}
     void OnEnable()
     {
         onfoot.Enable();
