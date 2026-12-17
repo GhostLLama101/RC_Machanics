@@ -1897,7 +1897,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAim
   cam: {fileID: 0}
-  FOV: 0
+  FOV: 60
   zoom: 30
   zoomspeed: 10
 --- !u!1001 &1745582628
