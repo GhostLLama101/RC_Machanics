@@ -8,6 +8,7 @@ public class InputManager : MonoBehaviour
 
     private PlayerMovement motor; 
     private PlayerLook look;
+    private PlayerAim aim;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
@@ -18,7 +19,10 @@ public class InputManager : MonoBehaviour
         
         motor = GetComponent<PlayerMovement>();
         look = GetComponent<PlayerLook>();
-        
+        aim = GetComponent<PlayerAim>();
+
+        onfoot.Aim.started += ctx => aim.SetAiming(true);
+        onfoot.Aim.canceled += ctx => aim.SetAiming(false);
         onfoot.Jump.performed += ctx => motor.ProcessJump();
 
     }
@@ -26,11 +30,12 @@ public class InputManager : MonoBehaviour
     private void FixedUpdate()
     {
         // tell the player movement to move using the value form our movement action.
-        motor.ProcessMove(onfoot.Movement.ReadValue<Vector2>());
+        //motor.ProcessMove(onfoot.Movement.ReadValue<Vector2>());
         //look.ProcessLook(onfoot.Look.ReadValue<Vector2>());
     }
     private void Update()
     {
+        motor.ProcessMove(onfoot.Movement.ReadValue<Vector2>());
         look.ProcessLook(onfoot.Look.ReadValue<Vector2>());
     }
     void OnEnable()

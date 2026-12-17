@@ -1700,6 +1700,7 @@ GameObject:
   - component: {fileID: 1669810842}
   - component: {fileID: 1669810844}
   - component: {fileID: 1669810846}
+  - component: {fileID: 1669810849}
   - component: {fileID: 1669810847}
   - component: {fileID: 1669810848}
   m_Layer: 3
@@ -1796,7 +1797,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   speed: 5
   gravity: -9.8
-  jumpHeight: 3
+  jumpHeight: 1
 --- !u!114 &1669810844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1883,6 +1884,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUI
   promptText: {fileID: 740083782}
+--- !u!114 &1669810849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1669810836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20b38a2f36d78948bbb62bf36d15a35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAim
+  cam: {fileID: 0}
+  FOV: 0
+  zoom: 30
+  zoomspeed: 10
 --- !u!1001 &1745582628
 PrefabInstance:
   m_ObjectHideFlags: 0
