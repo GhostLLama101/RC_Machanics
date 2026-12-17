@@ -1,24 +1,26 @@
-using System;
-using UnityEditor.Experimental.GraphView;
+using Unity.Cinemachine;
 using UnityEngine;
+using UnityEditor;
 
 public class PlayerAim : MonoBehaviour
 {
 
-    public Camera cam;
+    public CinemachineCamera cam;
     [Range(0f, 100f)] public float FOV;
     [SerializeField] float zoom = 30f;
     [SerializeField] float zoomspeed = 10f;
+
+
     private bool isAiming;
     public bool IsAiming => isAiming;
 
     private void Awake()
     {
-        cam = GetComponentInChildren<Camera>();
+        
     }
     void Start()
     {
-        FOV = cam.fieldOfView;
+        FOV = cam.Lens.FieldOfView;
     }
 
     void Update()
@@ -26,7 +28,7 @@ public class PlayerAim : MonoBehaviour
         float target = isAiming ? zoom : FOV;
         // zoom in
 
-        cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, target, zoomspeed * Time.deltaTime);
+        cam.Lens.FieldOfView = Mathf.Lerp(cam.Lens.FieldOfView, target, zoomspeed * Time.deltaTime);
     }
     public void SetAiming(bool aiming)
     {

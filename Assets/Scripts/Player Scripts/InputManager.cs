@@ -1,6 +1,4 @@
-using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 public class InputManager : MonoBehaviour
 {
     private PlayerInputs _playerInput;
@@ -30,13 +28,16 @@ public class InputManager : MonoBehaviour
     private void FixedUpdate()
     {
         // tell the player movement to move using the value form our movement action.
-        //motor.ProcessMove(onfoot.Movement.ReadValue<Vector2>());
-        //look.ProcessLook(onfoot.Look.ReadValue<Vector2>());
     }
     private void Update()
     {
         motor.ProcessMove(onfoot.Movement.ReadValue<Vector2>());
         look.ProcessLook(onfoot.Look.ReadValue<Vector2>());
+    }
+
+    private void LateUpdate()
+    {
+        
     }
     void OnEnable()
     {

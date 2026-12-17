@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class PlayerLook : MonoBehaviour
 {
-    public Camera cam;
+    public Transform cameraRoot;
     private float xRotation = 0f;
     
-    public float xSensitivity = 15f;
-    public float ySensitivity = 15f;
+    public float xSensitivity = 1f;
+    public float ySensitivity = 1f;
 
     private void Start()
     {
@@ -15,15 +15,14 @@ public class PlayerLook : MonoBehaviour
     }
     public void ProcessLook(Vector2 input)
     { 
-        float mouseX = input.x * Time.deltaTime;
-        float mouseY = input.y * Time.deltaTime;
+      
         // calculate camera rotation for looking up and down
-        xRotation -= mouseY * xSensitivity;
+        xRotation -= input.y * xSensitivity;
         xRotation = Mathf.Clamp(xRotation, -80f, 80f);
         //apply this to the camera transfor
-        cam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        cameraRoot.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         //rotat player to look left and right
-        transform.Rotate(Vector3.up * mouseX *ySensitivity);
+        transform.Rotate(Vector3.up * input.x *ySensitivity);
     }
 
 

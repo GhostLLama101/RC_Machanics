@@ -1,11 +1,10 @@
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
-using System;
-using System.Reflection;
 
 public class PlayerInteract : MonoBehaviour
 {
-    private Camera cam;
+    public CinemachineCamera cam;
     [SerializeField] private LayerMask mask;
     [SerializeField] private float distance = 3;
     
@@ -21,7 +20,7 @@ public class PlayerInteract : MonoBehaviour
     
     void Start()
     {
-        cam = GetComponent<PlayerLook>().cam;
+        //cam = GetComponent<PlayerLook>().cameraRoot;
         playerUI = GetComponent<PlayerUI>();
         inputManager = GetComponent<InputManager>();
     }
