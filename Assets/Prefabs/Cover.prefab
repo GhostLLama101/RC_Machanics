@@ -272,7 +272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6750a2d305c21f54bab3dcf7516bb1f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cover
-  promptMessage: Take Cover
+  promptMessage: Take Cover (E)
   position: {x: 0, y: 0, z: 0}
   occupant: {fileID: 0}
   prefRank: 0
