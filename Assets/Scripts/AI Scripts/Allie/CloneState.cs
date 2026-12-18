@@ -8,6 +8,8 @@ public abstract class CloneState<T> where T : BaseCloneStateMachine<T>
     public abstract void UpdateState(T type);
     //use ExitState to finalize any data not for updating states
     public abstract void ExitState(T type);
+
+    public abstract void CheckState(T type);
 }
 
     

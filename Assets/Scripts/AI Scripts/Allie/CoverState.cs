@@ -6,16 +6,22 @@ public class CoverState<T> : CloneState<T> where T: BaseCloneStateMachine<T>
     // they should go back to the fallow state if recalled
     public override void EnterState(T clone)
     {
-        
+        Debug.Log("entered CoverState");
     }
 
     public override void UpdateState(T clone)
     {
-        
+        Debug.Log("Currently behind cover");
+        CheckState(clone);
     }
 
     public override void ExitState(T clone)
     {
-        
+        //clean up logic
+    }
+
+    public override void CheckState(T type)
+    {
+        // add exit conditions for changinv back to states.
     }
 }

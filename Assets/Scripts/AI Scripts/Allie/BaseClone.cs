@@ -14,7 +14,7 @@ public abstract class BaseClone : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
     }
 
-    public void  MoveTo(Vector3 position)
+    public void MoveTo(Vector3 position)
     {
         agent.SetDestination(position);
     }

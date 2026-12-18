@@ -33,9 +33,4 @@ public abstract class BaseCloneStateMachine<T>: BaseClone where T : BaseCloneSta
         CurrentState = newState;
         CurrentState.EnterState((T)this);
     }
-
-    /*public void MoveTo(Vector3 position)
-    {
-        agent.SetDestination(position);
-    }*/
 }

@@ -11,16 +11,27 @@ public class IdleState<T> : CloneState<T> where T : BaseCloneStateMachine<T>
 
     public override void EnterState(T clone)
     {
-        
+        Debug.Log(clone + "entered IDLESTATE");
     }
 
     public override void UpdateState(T clone)
     {
-        
+        // play animation
+        CheckState(clone);
     }
 
     public override void ExitState(T clone)
     {
-        
+        // kill animation and reset anything that was changed
     }
+
+    public override void CheckState(T clone)
+    {
+        if (clone.currentTask is Cover cover) // edit later to have a has Arrived condition so it can have a movement state
+        {
+            clone.ChangeState(new CoverState<T>());
+        }
+    }
+
+    // current task = Point (Cover)
 }

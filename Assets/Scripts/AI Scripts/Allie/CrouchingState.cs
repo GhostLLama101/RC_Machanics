@@ -16,4 +16,9 @@ public class CrouchingState<T> : CloneState<T> where T : BaseCloneStateMachine<T
     {
         
     }
+
+    public override void CheckState(T clone)
+    {
+        throw new System.NotImplementedException();
+    }
 }
