@@ -20,8 +20,11 @@ public class CoverState<T> : CloneState<T> where T: BaseCloneStateMachine<T>
         //clean up logic
     }
 
-    public override void CheckState(T type)
+    public override void CheckState(T clone)
     {
-        // add exit conditions for changinv back to states.
+        if(clone.currentTask is null)
+        {
+            clone.ChangeState(clone.States.Idle());
+        }
     }
 }

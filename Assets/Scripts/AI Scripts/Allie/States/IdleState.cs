@@ -27,10 +27,11 @@ public class IdleState<T> : CloneState<T> where T : BaseCloneStateMachine<T>
 
     public override void CheckState(T clone)
     {
-        if (clone.currentTask is Cover cover) // edit later to have a has Arrived condition so it can have a movement state
+        if (clone.currentTask is Cover ) // edit later to have a has Arrived condition so it can have a movement state
         {
-            clone.ChangeState(new CoverState<T>());
+            clone.ChangeState(clone.States.Cover());
         }
+
     }
 
     // current task = Point (Cover)
