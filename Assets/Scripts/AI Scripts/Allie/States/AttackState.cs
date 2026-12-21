@@ -19,6 +19,6 @@ public class AttackState<T> : CloneState<T> where T : BaseCloneStateMachine<T>
 
     public override void CheckState(T clone)
     {
-        throw new System.NotImplementedException();
+        // when enemies are detected might not need this? cover state should have some kind of enemy detection stuff
     }
 }
