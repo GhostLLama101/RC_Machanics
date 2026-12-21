@@ -31,6 +31,7 @@ public abstract class Interactable : MonoBehaviour
         if (clone == null) return; // highlioght a unit to sugest to ress them
 
         if (occupant != null || occupant != clone) removeOccupant(occupant); // if dead 
+
         occupant = clone; // set the clone as the occupant
         clone.currentTask = this; // set it as its task
         clone.DoingSomething = true; // sets is as doing something

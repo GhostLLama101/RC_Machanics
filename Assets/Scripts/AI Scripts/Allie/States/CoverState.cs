@@ -11,7 +11,6 @@ public class CoverState<T> : CloneState<T> where T: BaseCloneStateMachine<T>
 
     public override void UpdateState(T clone)
     {
-        Debug.Log("Currently behind cover");
         CheckState(clone);
     }
 
@@ -22,9 +21,13 @@ public class CoverState<T> : CloneState<T> where T: BaseCloneStateMachine<T>
 
     public override void CheckState(T clone)
     {
-        if(clone.currentTask is null)
+        if(clone.currentTask is null && clone.Arrived)
         {
             clone.ChangeState(clone.States.Idle());
+        }
+        else if(clone.Running)
+        {
+            clone.ChangeState(clone.States.Running());
         }
     }
 }
